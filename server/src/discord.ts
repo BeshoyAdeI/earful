@@ -2,9 +2,10 @@ import { Client } from "@xhayper/discord-rpc";
 import { msg, tr, type Lang } from "./i18n.js";
 import type { Track } from "./types.js";
 
-// Create an application named "Earful" at https://discord.com/developers/applications.
-// Discord displays that name. Upload the Earful logo as a Rich Presence art asset named "earful".
-const DISCORD_CLIENT_ID = "";
+// The "Earful" application at https://discord.com/developers/applications (Discord displays its name). The ID is
+// public, like any Discord application's; Rich Presence needs no secret. The Earful logo is its art asset "earful".
+const DISCORD_CLIENT_ID = "1576219524665970828";
+const LOGO = "earful";
 const RETRY_MS = 30_000;
 const UPDATE_MS = 2_000;
 const RATE_WINDOW_MS = 20_000;
@@ -102,9 +103,9 @@ export function createDiscordPresence(enabled: boolean) {
         statusDisplayType: 0,
         details: track.title.slice(0, 128),
         state: playing ? track.artist.slice(0, 128) : [track.artist.slice(0, 110), paused].filter(Boolean).join(" · "),
-        largeImageKey: track.art.startsWith("https://") && URL.canParse(track.art) ? track.art : "earful",
+        largeImageKey: track.art.startsWith("https://") && URL.canParse(track.art) ? track.art : LOGO,
         largeImageText: (track.album || track.title).slice(0, 128),
-        smallImageKey: "earful",
+        smallImageKey: LOGO,
         ...(playing ? { startTimestamp: start, endTimestamp: duration > 0 ? end : undefined } : {}),
         buttons: [{ label: tr(lang, msg("discordYoutube")), url: `https://music.youtube.com/watch?v=${track.id}` }],
       });
