@@ -100,7 +100,9 @@ export function createDiscordPresence(enabled: boolean) {
       sent = true;
       await user.setActivity({
         type: 2,
-        statusDisplayType: 0,
+        // What the member list shows under the name: 1 = the state line (the artist), like Spotify does. Discord shows
+        // one line there, so it's the artist instead of "Earful" (the profile card still says "Listening to Earful").
+        statusDisplayType: 1,
         details: track.title.slice(0, 128),
         state: playing ? track.artist.slice(0, 128) : [track.artist.slice(0, 110), paused].filter(Boolean).join(" · "),
         largeImageKey: track.art.startsWith("https://") && URL.canParse(track.art) ? track.art : LOGO,
