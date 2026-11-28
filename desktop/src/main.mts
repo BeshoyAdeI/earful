@@ -59,9 +59,9 @@ interface WindowState {
 const stateFile = path.join(userData, "window.json");
 
 // The language picked in the web app, kept here so the splash screen (shown before the web app loads) uses it too.
-type Lang = "en" | "pt-BR";
+type Lang = "en" | "pt-BR" | "ar";
 const settingsFile = path.join(userData, "settings.json");
-const isLang = (v: unknown): v is Lang => v === "en" || v === "pt-BR";
+const isLang = (v: unknown): v is Lang => v === "en" || v === "pt-BR" || v === "ar";
 
 function readLang(): Lang {
   try {
@@ -277,6 +277,7 @@ let thumbarReady = false;
 const THUMBAR_LABELS = {
   en: { prev: "Previous", play: "Play", pause: "Pause", next: "Next" },
   "pt-BR": { prev: "Anterior", play: "Tocar", pause: "Pausar", next: "Próxima" },
+  ar: { prev: "السابقة", play: "شغّل", pause: "إيقاف مؤقت", next: "التالية" },
 };
 function showThumbar(win: BrowserWindow) {
   if (!thumbarReady || win.isDestroyed() || !win.isVisible()) return;

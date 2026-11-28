@@ -1,3 +1,4 @@
+import { ar } from "../i18n/ar";
 import { en } from "../i18n/en";
 import { pt } from "../i18n/pt";
 import type { Lang } from "../i18n";
@@ -43,7 +44,7 @@ async function loadCover(url: string): Promise<HTMLImageElement | null> {
 
 export async function renderStatsImage(stats: Stats, opts: Options): Promise<Blob> {
   const { format, name, rangeLabel, theme, lang } = opts;
-  const t = lang === "pt-BR" ? pt : en;
+  const t = lang === "pt-BR" ? pt : lang === "ar" ? ar : en;
   const p = t.profile;
   const story = format === "story";
   const canvas = document.createElement("canvas");
@@ -68,8 +69,13 @@ export async function renderStatsImage(stats: Stats, opts: Options): Promise<Blo
   const songs = stats.topSongs.slice(0, 5);
   const covers = new Map([...new Set([artist?.thumb, album?.thumb, ...songs.map(({ track }) => track.thumb)])]
     .filter((url): url is string => !!url).map((url) => [url, loadCover(url)]));
-  const fontFamily = '"Geist Variable", system-ui, sans-serif';
-  await document.fonts?.load(`600 48px ${fontFamily}`).catch(() => {});
+  const rtl = lang === "ar";
+  const fontFamily = '"Geist Variable", "Cairo Variable", system-ui, sans-serif';
+  await Promise.all([
+    document.fonts?.load(`600 48px ${fontFamily}`),
+    // Cairo carries the Arabic glyphs; ask for them explicitly so the Arabic subset is fetched.
+    ...[500, 600, 750].map((weight) => document.fonts?.load(`${weight} 48px "Cairo Variable"`, "العربية")),
+  ].map((load) => load?.catch(() => {})));
   await document.fonts?.ready;
   const images = new Map(await Promise.all([...covers].map(async ([url, image]) => [url, await image] as const)));
   const graphemes = new Intl.Segmenter(lang, { granularity: "grapheme" });
@@ -88,8 +94,11 @@ export async function renderStatsImage(stats: Stats, opts: Options): Promise<Blo
     }
   }
 
-  function rect(x: number, y: number, w: number, h: number, radius: number, color: string) {
-    roundedPath(x, y, w, h, radius);
+  /** Left edge of a box drawn in the layout's reading direction (mirrored on the canvas for RTL). */
+  const mirrorX = (x: number, w: number) => (rtl ? canvas.width - x - w : x);
+
+  function rect(x: number, y: number, w: number, h: number, radius: number, color: string, flip = true) {
+    roundedPath(flip ? mirrorX(x, w) : x, y, w, h, radius);
     ctx.fillStyle = color;
     ctx.fill();
   }
@@ -97,20 +106,23 @@ export async function renderStatsImage(stats: Stats, opts: Options): Promise<Blo
   function text(value: string, x: number, y: number, size: number, limit: number, color = fg, weight = 600) {
     ctx.font = `${weight} ${size}px ${fontFamily}`;
     ctx.fillStyle = color;
-    ctx.textAlign = "left";
+    // `x` is where the text starts: the left edge in LTR, the right edge when the layout is mirrored.
+    ctx.textAlign = rtl ? "right" : "left";
     const firstLetter = value.match(/\p{Letter}/u)?.[0] ?? "";
-    ctx.direction = /[\p{Script=Arabic}\p{Script=Hebrew}]/u.test(firstLetter) ? "rtl" : "ltr";
+    ctx.direction = rtl || /[\p{Script=Arabic}\p{Script=Hebrew}]/u.test(firstLetter) ? "rtl" : "ltr";
     if (ctx.measureText(value).width > limit) {
       const parts = Array.from(graphemes.segment(value), ({ segment }) => segment);
       while (parts.length && ctx.measureText(parts.join("") + "…").width > limit) parts.pop();
       value = parts.join("") + "…";
     }
-    ctx.fillText(value, x, y);
+    ctx.fillText(value, rtl ? canvas.width - x : x, y);
   }
 
   function mark(x: number, y: number, scale: number, color: string) {
+    // The logo keeps its shape in RTL; only its position mirrors.
+    const originX = mirrorX(x, 48 * scale);
     for (const [a, b, w, h] of [[10, 10, 7, 28], [10, 10, 28, 7], [10, 20.5, 21, 7], [10, 31, 28, 7]]) {
-      rect(x + a * scale, y + b * scale, w * scale, h * scale, 3.5 * scale, color);
+      rect(originX + a * scale, y + b * scale, w * scale, h * scale, 3.5 * scale, color, false);
     }
   }
 
@@ -122,10 +134,11 @@ export async function renderStatsImage(stats: Stats, opts: Options): Promise<Blo
       return;
     }
     ctx.save();
-    roundedPath(x, y, size, size, radius);
+    const drawX = mirrorX(x, size);
+    roundedPath(drawX, y, size, size, radius);
     ctx.clip();
     const edge = Math.min(image.naturalWidth, image.naturalHeight);
-    ctx.drawImage(image, (image.naturalWidth - edge) / 2, (image.naturalHeight - edge) / 2, edge, edge, x, y, size, size);
+    ctx.drawImage(image, (image.naturalWidth - edge) / 2, (image.naturalHeight - edge) / 2, edge, edge, drawX, y, size, size);
     ctx.restore();
   }
 

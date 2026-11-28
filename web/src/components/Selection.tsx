@@ -1,6 +1,7 @@
 import { CheckIcon, DotsThreeIcon, DownloadSimpleIcon, HeartIcon, ListPlusIcon, PlayIcon, PlaylistIcon, VideoCameraIcon } from "@phosphor-icons/react";
 import { useState, type MouseEvent, type ReactNode } from "react";
 import { useT } from "../i18n";
+import { buttonMenuX } from "../lib/dir";
 import { cn, formatTime } from "../lib/format";
 import type { Track } from "../lib/types";
 import { selectCurrent, usePlayer } from "../player/player";
@@ -118,7 +119,7 @@ export function SelectionBar({
           aria-checked={allSelected}
           disabled={!all.length}
           onClick={onToggleAll}
-          className="flex h-9 min-w-0 items-center gap-2 rounded-full pr-1 pl-1.5 text-sm font-medium text-fg-2 hover:text-fg disabled:opacity-40 sm:pr-3"
+          className="flex h-9 min-w-0 items-center gap-2 rounded-full pe-1 ps-1.5 text-sm font-medium text-fg-2 hover:text-fg disabled:opacity-40 sm:pe-3"
         >
           <Check on={allSelected} />
           <span className="truncate">{label}</span>
@@ -176,7 +177,7 @@ export function SelectableRow({
     e.stopPropagation();
     const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
     const fromButton = e.type === "click";
-    openMenu({ track, x: fromButton ? r.right - 256 : e.clientX, y: fromButton ? r.bottom + 6 : e.clientY });
+    openMenu({ track, x: fromButton ? buttonMenuX(r) : e.clientX, y: fromButton ? r.bottom + 6 : e.clientY });
   };
 
   return (
@@ -196,7 +197,7 @@ export function SelectableRow({
       </button>
 
       {position !== undefined && (
-        <span className="hidden w-6 shrink-0 text-center font-mono text-[13px] text-fg-3 tabular-nums md:block">{position}</span>
+        <span dir="ltr" className="hidden w-6 shrink-0 text-center font-mono text-[13px] text-fg-3 tabular-nums md:block">{position}</span>
       )}
 
       <button type="button" onClick={onPlay} aria-label={t.common.playX(track.title)} className="group/art relative shrink-0">
@@ -211,10 +212,10 @@ export function SelectableRow({
         </span>
       </button>
 
-      <div className={cn("relative min-w-0 flex-1 text-left", !selected && "opacity-60")}>
+      <div className={cn("relative min-w-0 flex-1 text-start", !selected && "opacity-60")}>
         <button type="button" onClick={onToggle} className="absolute inset-0" aria-label={t.selection.select(track.title)} />
         <div className="pointer-events-none">
-          <span className={cn("block truncate text-[15px] leading-tight font-medium", isCurrent && "text-accent-text")}>{track.title}</span>
+          <span dir="auto" className={cn("block truncate text-[15px] leading-tight font-medium", isCurrent && "text-accent-text")}>{track.title}</span>
           <span className="mt-0.5 flex items-center gap-1.5 text-[13px] text-fg-2">
             {track.kind === "video" && <VideoCameraIcon size={13} className="shrink-0 text-fg-3" aria-label={t.common.video} />}
             <span className="truncate">
@@ -228,7 +229,7 @@ export function SelectableRow({
 
       {isFavorite && <HeartIcon size={15} weight="fill" className="shrink-0 text-accent-text" aria-label={t.common.inFavorites} />}
 
-      <span className="hidden w-11 shrink-0 text-right font-mono text-[13px] text-fg-3 tabular-nums md:block">
+      <span dir="ltr" className="hidden w-11 shrink-0 text-end rtl:text-start font-mono text-[13px] text-fg-3 tabular-nums md:block">
         {track.duration ? formatTime(track.duration) : ""}
       </span>
 
@@ -239,7 +240,7 @@ export function SelectableRow({
         onClick={menuAt}
         aria-label={t.trackList.moreFor(track.title)}
         title={t.trackList.more}
-        className="-ml-1 grid size-9 shrink-0 place-items-center rounded-full text-fg-2 transition-[opacity,background-color] hover:bg-surface-3 hover:text-fg md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
+        className="-ms-1 grid size-9 shrink-0 place-items-center rounded-full text-fg-2 transition-[opacity,background-color] hover:bg-surface-3 hover:text-fg md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
       >
         <DotsThreeIcon size={22} weight="bold" />
       </button>

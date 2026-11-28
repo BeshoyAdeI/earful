@@ -135,7 +135,7 @@ export default function BatchSearch() {
             to={paths.search}
             className="flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-fg-2 hover:bg-surface-3 hover:text-fg"
           >
-            <ArrowLeftIcon size={16} /> {t.batch.simple}
+            <ArrowLeftIcon size={16} className="rtl:-scale-x-100" /> {t.batch.simple}
           </Link>
         }
       />
@@ -279,7 +279,7 @@ function EntryRow({ entry, index }: { entry: Entry; index: number }) {
       />
 
       {open && (
-        <ul className="mb-2 ml-11 flex flex-col border-l border-line pl-2 md:ml-12">
+        <ul className="mb-2 ms-11 flex flex-col border-s border-line ps-2 md:ms-12">
           {entry.options.map((opt, j) => (
             <li key={opt.id} className="relative rounded-xl hover:bg-surface-2">
               <button
@@ -291,10 +291,10 @@ function EntryRow({ entry, index }: { entry: Entry; index: number }) {
                 }}
                 className="absolute inset-0 rounded-xl"
               />
-              <div className="pointer-events-none flex w-full items-center gap-3 px-2 py-1.5 text-left">
+              <div className="pointer-events-none flex w-full items-center gap-3 px-2 py-1.5 text-start">
                 <Artwork src={opt.thumb} className="size-9 rounded-[8px]" />
                 <span className="min-w-0 flex-1">
-                  <span className={cn("block truncate text-sm font-medium", j === entry.pick && "text-accent-text")}>{opt.title}</span>
+                  <span dir="auto" className={cn("block truncate text-sm font-medium", j === entry.pick && "text-accent-text")}>{opt.title}</span>
                   <span className="block truncate text-[13px] text-fg-2">
                     <ArtistLinks track={opt} fallback={opt.album ? undefined : t.common.youtube} />
                     {opt.album && (opt.artist ? ` · ${opt.album}` : opt.album)}

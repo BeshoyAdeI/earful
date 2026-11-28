@@ -115,7 +115,7 @@ function SyncedLyrics({ lines, size, onOpen }: { lines: LyricLine[]; size: Size;
               {text && (
                 <span
                   className={cn(
-                    "inline-block origin-left text-xl leading-snug font-bold text-fg transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none",
+                    "inline-block origin-left rtl:origin-right text-xl leading-snug font-bold text-fg transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none",
                     active === i ? "scale-100 opacity-100" : cn("scale-[0.97]", i < active ? "opacity-35" : "opacity-55"),
                   )}
                 >
@@ -155,7 +155,7 @@ function SyncedLyrics({ lines, size, onOpen }: { lines: LyricLine[]; size: Size;
                   // Every line keeps its size: only color, opacity and a slight scale change, so nothing jumps.
                   "cursor-pointer leading-snug font-bold transition-[color,opacity,transform,filter] duration-500 ease-out",
                   "motion-reduce:transition-none hover:opacity-100",
-                  stage ? "origin-center text-3xl md:text-4xl" : "origin-left text-left text-xl",
+                  stage ? "origin-center text-3xl md:text-4xl" : "origin-left rtl:origin-right text-start text-xl",
                   active === i
                     ? "scale-100 text-fg opacity-100"
                     : cn("scale-[0.97] text-fg", i < active ? "opacity-35" : "opacity-55", stage && "blur-[0.5px]"),
@@ -214,7 +214,7 @@ export function LyricsView({ track, size = "panel" }: { track: Track; size?: Siz
           onClick={() => setStage(true)}
           aria-label={t.lyrics.expand}
           title={t.lyrics.expand}
-          className="min-h-0 flex-1 overflow-hidden px-2 py-4 text-left [mask-image:linear-gradient(to_bottom,black_75%,transparent)]"
+          className="min-h-0 flex-1 overflow-hidden px-2 py-4 text-start [mask-image:linear-gradient(to_bottom,black_75%,transparent)]"
         >
           <p className="text-base leading-relaxed whitespace-pre-wrap">{lyrics.plain}</p>
         </button>

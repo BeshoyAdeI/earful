@@ -48,10 +48,10 @@ function SettingsButton() {
       className="relative flex h-10 w-full items-center justify-center gap-2 rounded-full px-3 text-sm text-fg-2 transition-colors hover:bg-surface-3 hover:text-fg wide:justify-start"
     >
       <GearSixIcon size={19} />
-      <span className="hidden flex-1 text-left wide:inline">{t.nav.settings}</span>
+      <span className="hidden flex-1 text-start wide:inline">{t.nav.settings}</span>
       {attention && (
         <>
-          <span className="absolute top-2 right-[calc(50%-14px)] size-2 rounded-full bg-accent ring-2 ring-surface-2 wide:hidden" />
+          <span className="absolute top-2 end-[calc(50%-14px)] size-2 rounded-full bg-accent ring-2 ring-surface-2 wide:hidden" />
           <span className="hidden rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-semibold text-accent-text wide:inline">
             {updatable ? t.nav.updatePill : t.nav.checkPill}
           </span>
@@ -86,7 +86,7 @@ function RailLink({
       className={({ isActive }) =>
         cn(
           "group flex items-center justify-center gap-3 rounded-[14px] p-1.5 transition-colors duration-200 wide:justify-start",
-          "hover:bg-surface-3 wide:pr-3",
+          "hover:bg-surface-3 wide:pe-3",
           isActive && "wide:bg-surface-3",
         )
       }

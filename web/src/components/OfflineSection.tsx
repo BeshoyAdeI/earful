@@ -75,7 +75,7 @@ export function OfflineSection() {
         </div>
         {confirm && (
           <div className="flex flex-wrap items-center justify-end gap-2 text-sm">
-            <p className="mr-auto text-fg-2">{t.offline.clearConfirm}</p>
+            <p className="me-auto text-fg-2">{t.offline.clearConfirm}</p>
             <button type="button" disabled={busy} onClick={() => setConfirm(false)} className="h-11 rounded-full px-4 hover:bg-surface-3">{t.common.cancel}</button>
             <button type="button" disabled={busy} onClick={() => void change(api.clearCache)} className="h-11 rounded-full bg-danger px-4 text-white">{t.offline.clear}</button>
           </div>

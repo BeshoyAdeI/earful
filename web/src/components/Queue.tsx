@@ -1,6 +1,7 @@
 import { DotsSixVerticalIcon, DotsThreeIcon, QueueIcon, XIcon } from "@phosphor-icons/react";
 import { useRef, useState, type MouseEvent, type PointerEvent } from "react";
 import { useT } from "../i18n";
+import { buttonMenuX } from "../lib/dir";
 import { cn, formatTime } from "../lib/format";
 import type { Track } from "../lib/types";
 import { usePlayer } from "../player/player";
@@ -61,7 +62,7 @@ export function QueueList({ compact = false, onArtistNavigate }: { compact?: boo
     e.stopPropagation();
     const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
     const fromButton = e.type === "click";
-    openMenu({ track, queueIndex: i, x: fromButton ? r.right - 256 : e.clientX, y: fromButton ? r.bottom + 6 : e.clientY });
+    openMenu({ track, queueIndex: i, x: fromButton ? buttonMenuX(r) : e.clientX, y: fromButton ? r.bottom + 6 : e.clientY });
   };
 
   if (!current) {
@@ -104,21 +105,21 @@ export function QueueList({ compact = false, onArtistNavigate }: { compact?: boo
             }}
             aria-label={t.queue.reorder(track.title)}
             title={t.queue.reorderHint}
-            className="relative z-10 -mr-2 -ml-1 grid h-10 w-6 shrink-0 cursor-grab touch-none place-items-center text-fg-3 hover:text-fg active:cursor-grabbing"
+            className="relative z-10 -me-2 -ms-1 grid h-10 w-6 shrink-0 cursor-grab touch-none place-items-center text-fg-3 hover:text-fg active:cursor-grabbing"
           >
             <DotsSixVerticalIcon size={16} weight="bold" />
           </button>
         )}
         <Artwork src={track.thumb} className="pointer-events-none size-10 rounded-[8px]" />
         <div className="pointer-events-none min-w-0 flex-1">
-          <p className={cn("truncate text-sm font-medium", isCurrent ? "text-accent-text" : "text-fg")}>{track.title}</p>
-          <p className="truncate text-xs text-fg-2"><ArtistLinks track={track} onNavigate={onArtistNavigate} /></p>
+          <p dir="auto" className={cn("truncate text-sm font-medium", isCurrent ? "text-accent-text" : "text-fg")}>{track.title}</p>
+          <p dir="auto" className="truncate text-xs text-fg-2"><ArtistLinks track={track} onNavigate={onArtistNavigate} /></p>
         </div>
         {isCurrent ? (
-          <Equalizer live={live} className="mr-2" />
+          <Equalizer live={live} className="me-2" />
         ) : (
           <>
-            <span className="pointer-events-none font-mono text-xs text-fg-3 tabular-nums group-hover:hidden">
+            <span dir="ltr" className="pointer-events-none font-mono text-xs text-fg-3 tabular-nums group-hover:hidden">
               {track.duration ? formatTime(track.duration) : ""}
             </span>
             <button
@@ -192,8 +193,8 @@ export function QueueList({ compact = false, onArtistNavigate }: { compact?: boo
         >
           <span
             className={cn(
-              "absolute top-1 left-1 size-4 rounded-full transition-transform duration-200 ease-out-expo",
-              autoRadio ? "translate-x-4 bg-accent-ink" : "bg-fg-2",
+              "absolute top-1 start-1 size-4 rounded-full transition-transform duration-200 ease-out-expo",
+              autoRadio ? "translate-x-4 bg-accent-ink rtl:-translate-x-4" : "bg-fg-2",
             )}
           />
         </span>

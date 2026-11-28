@@ -15,6 +15,7 @@ export function TitleBar() {
 
   return (
     <div
+      dir="ltr"
       className={cn("app-drag flex shrink-0 items-center gap-2.5 select-none", desktop?.platform === "darwin" ? "pl-[84px]" : "pl-3.5")}
       style={{
         height: "env(titlebar-area-height, 40px)",
@@ -27,7 +28,7 @@ export function TitleBar() {
         <span className="flex min-w-0 items-center gap-2 pl-2 text-xs text-fg-3">
           <Equalizer live={live} className="h-3 shrink-0" />
           <span className="truncate">
-            {track.title}
+            <bdi>{track.title}</bdi>
             {track.artist && <span className="text-fg-3/70"> - <ArtistLinks track={track} /></span>}
           </span>
         </span>

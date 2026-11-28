@@ -262,7 +262,7 @@ export function SettingsDialog() {
               aria-current={active === section ? "location" : undefined}
               onClick={() => jumpTo(section)}
               className={cn(
-                "shrink-0 rounded-full px-3.5 py-2 text-left text-sm font-medium whitespace-nowrap transition-colors md:rounded-xl md:whitespace-normal",
+                "shrink-0 rounded-full px-3.5 py-2 text-start text-sm font-medium whitespace-nowrap transition-colors md:rounded-xl md:whitespace-normal",
                 active === section ? "bg-accent-soft text-accent-text" : "bg-surface-3 text-fg-2 hover:text-fg md:bg-transparent md:hover:bg-surface-3",
               )}
             >

@@ -14,6 +14,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "re
 import { createPortal } from "react-dom";
 import { MD, useMediaQuery } from "../hooks/useMediaQuery";
 import { useT } from "../i18n";
+import { menuLeft } from "../lib/dir";
 import { cn } from "../lib/format";
 import { usePlayer } from "../player/player";
 import { useLibrary } from "../stores/library";
@@ -29,7 +30,7 @@ function Item({ icon, children, onClick, danger }: { icon: ReactNode; children: 
       role="menuitem"
       onClick={onClick}
       className={cn(
-        "flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-[15px] transition-colors md:py-2 md:text-sm",
+        "flex w-full items-center gap-3 rounded-xl px-3 py-3 text-start text-[15px] transition-colors md:py-2 md:text-sm",
         "hover:bg-surface-3 focus-visible:bg-surface-3",
         danger ? "text-danger" : "text-fg",
       )}
@@ -55,7 +56,7 @@ export function TrackMenu() {
     if (!menu || !isMd || !box.current) return;
     const { width, height } = box.current.getBoundingClientRect();
     setPos({
-      left: Math.min(menu.x, window.innerWidth - width - 12),
+      left: menuLeft(menu.x, width),
       top: menu.y + height > window.innerHeight - 12 ? Math.max(12, menu.y - height) : menu.y,
     });
   }, [menu, isMd]);
@@ -180,7 +181,7 @@ export function TrackMenu() {
               exit={{ opacity: 0, scale: 0.97 }}
               transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
               style={pos}
-              className="absolute w-64 origin-top-left rounded-2xl border border-line-strong bg-surface-2 p-1.5 shadow-[0_16px_48px_rgb(0_0_0/0.45)]"
+              className="absolute w-64 origin-top-left rtl:origin-top-right rounded-2xl border border-line-strong bg-surface-2 p-1.5 shadow-[0_16px_48px_rgb(0_0_0/0.45)]"
             >
               {content}
             </motion.div>
@@ -197,8 +198,8 @@ export function TrackMenu() {
                 <div className="flex items-center gap-3 px-3 pb-3">
                   <Artwork src={menu.track.thumb} className="size-12 rounded-[10px]" />
                   <div className="min-w-0">
-                    <p className="truncate font-medium">{menu.track.title}</p>
-                    <p className="truncate text-sm text-fg-2"><ArtistLinks track={menu.track} onNavigate={close} /></p>
+                    <p dir="auto" className="truncate font-medium">{menu.track.title}</p>
+                    <p dir="auto" className="truncate text-sm text-fg-2"><ArtistLinks track={menu.track} onNavigate={close} /></p>
                   </div>
                 </div>
                 <div className="mx-3 mb-1 h-px bg-line" />

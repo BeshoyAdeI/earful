@@ -60,7 +60,7 @@ export function ArtistLinks({
           }}
           onContextMenu={(event) => event.stopPropagation()}
         >
-          {name}
+          <bdi>{name}</bdi>
         </Link>
       ) : (
         <button
@@ -73,7 +73,7 @@ export function ArtistLinks({
           }}
           onContextMenu={(event) => event.stopPropagation()}
         >
-          {name}
+          <bdi>{name}</bdi>
         </button>
       )}
     </Fragment>

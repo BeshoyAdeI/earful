@@ -88,7 +88,7 @@ export function PlaylistFileDialog() {
           <div className="flex items-center gap-4">
             <Cover kind="playlist" tracks={file.tracks} className="size-20 shrink-0 rounded-xl" />
             <div className="min-w-0">
-              <h3 className="font-semibold break-words">{file.name}</h3>
+              <h3 dir="auto" className="font-semibold break-words">{file.name}</h3>
               <p className="text-sm text-fg-2">{t.common.songs(file.tracks.length)}</p>
               {mine && <p className="mt-1 text-xs text-accent-text">{t.playlistFile.alreadyHave(mine.name)}</p>}
             </div>

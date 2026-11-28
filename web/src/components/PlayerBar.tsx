@@ -34,7 +34,7 @@ export function PlayerBar() {
                 <Artwork src={track.thumb} className="size-14 rounded-[10px]" />
               </button>
               <div className="min-w-0">
-                <p className="truncate text-sm font-medium">{track.title}</p>
+                <p dir="auto" className="truncate text-sm font-medium">{track.title}</p>
                 <p className={cn("truncate text-[13px]", status === "error" ? "text-danger" : "text-fg-2")}>
                   {statusText ?? <ArtistLinks track={track} />}
                 </p>
@@ -42,7 +42,7 @@ export function PlayerBar() {
               <FavoriteButton track={track} size="sm" />
             </>
           ) : (
-            <p className="truncate pl-1 text-sm text-fg-3">{t.player.nothingPlaying}</p>
+            <p className="truncate ps-1 text-sm text-fg-3">{t.player.nothingPlaying}</p>
           )}
         </div>
 
@@ -77,7 +77,7 @@ export function PlayerBar() {
             active={panelOpen && panelTab === "playing"}
             onClick={() => togglePanel("playing")}
           >
-            <SidebarSimpleIcon size={18} mirrored />
+            <SidebarSimpleIcon size={18} mirrored className="rtl:-scale-x-100" />
           </IconButton>
           <Volume className="max-lg:hidden" />
           <IconButton label={t.player.shortcuts} size="sm" onClick={() => setShortcutsOpen(true)} className="max-xl:hidden">

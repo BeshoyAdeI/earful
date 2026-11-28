@@ -1,21 +1,26 @@
 import { create } from "zustand";
 import { desktop } from "../lib/desktop";
 import { en, type Messages } from "./en";
+import { ar } from "./ar";
 import { pt } from "./pt";
 
 export type { Messages };
-export type Lang = "en" | "pt-BR";
+export type Lang = "en" | "pt-BR" | "ar";
 
 /** Each language named in itself, as language pickers do. */
 export const LANGUAGES: { id: Lang; name: string }[] = [
   { id: "en", name: "English" },
   { id: "pt-BR", name: "Português (Brasil)" },
+  { id: "ar", name: "العربية (مصر)" },
 ];
 
-const MESSAGES: Record<Lang, Messages> = { en, "pt-BR": pt };
+const MESSAGES: Record<Lang, Messages> = { en, "pt-BR": pt, ar };
 const KEY = "earful:lang";
 
-export const isLang = (v: unknown): v is Lang => v === "en" || v === "pt-BR";
+export const isLang = (v: unknown): v is Lang => v === "en" || v === "pt-BR" || v === "ar";
+
+/** Languages written right to left: the whole layout mirrors for them. */
+export const isRtl = (lang: Lang) => lang === "ar";
 
 /** Earful speaks English until the user picks another language in Settings. */
 function readLang(): Lang {
@@ -30,6 +35,7 @@ function readLang(): Lang {
 
 function apply(lang: Lang) {
   document.documentElement.lang = lang;
+  document.documentElement.dir = isRtl(lang) ? "rtl" : "ltr";
   // The desktop shell shows its splash screen before the web app loads: tell it which language to use.
   desktop?.setLanguage?.(lang);
 }

@@ -152,10 +152,21 @@
           retry: "Tentar de novo",
           names: { "yt-dlp": "yt-dlp (busca no YouTube)", deno: "Deno (desafios do YouTube)", ffmpeg: "FFmpeg (vídeo HD)" },
         },
+        ar: {
+          starting: "بنشغّل التطبيق",
+          downloading: "بنحمّل المكوّنات أول مرة",
+          ready: "جاهز",
+          extracting: "بنفك الضغط",
+          of: (got, total) => `${got} من ${total} MB`,
+          failed: "معرفناش نشغّله: ",
+          retry: "جرّب تاني",
+          names: { "yt-dlp": "yt-dlp (البحث في YouTube)", deno: "Deno (تحديات YouTube)", ffmpeg: "FFmpeg (فيديو HD)" },
+        },
       };
       const lang = new URLSearchParams(location.search).get("lang");
       const t = TEXTS[lang] ?? TEXTS.en;
       document.documentElement.lang = TEXTS[lang] ? lang : "en";
+      if (lang === "ar") document.documentElement.dir = "rtl";
       document.getElementById("status").textContent = t.starting;
       const mb = (n) => (n / 1048576).toFixed(1);
 

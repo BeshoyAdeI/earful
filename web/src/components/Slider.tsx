@@ -38,9 +38,13 @@ export function Slider({
   const pct = max > 0 ? Math.min(100, Math.max(0, (shown / max) * 100)) : 0;
   const bufPct = max > 0 && buffered ? Math.min(100, (buffered / max) * 100) : 0;
 
+  /** The bar fills from the inline start, so in RTL it runs right to left. */
+  const isRtl = () => !!track.current && getComputedStyle(track.current).direction === "rtl";
+
   const valueAt = (clientX: number) => {
     const r = track.current!.getBoundingClientRect();
-    return Math.min(1, Math.max(0, (clientX - r.left) / r.width)) * max;
+    const x = isRtl() ? r.right - clientX : clientX - r.left;
+    return Math.min(1, Math.max(0, x / r.width)) * max;
   };
 
   const update = (v: number | null) => {
@@ -70,10 +74,11 @@ export function Slider({
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     const s = step ?? max / 20;
+    const rtl = isRtl();
     const map: Record<string, number> = {
-      ArrowRight: value + s,
+      ArrowRight: rtl ? value - s : value + s,
       ArrowUp: value + s,
-      ArrowLeft: value - s,
+      ArrowLeft: rtl ? value + s : value - s,
       ArrowDown: value - s,
       Home: 0,
       End: max,
@@ -102,10 +107,10 @@ export function Slider({
       className={cn("group relative flex cursor-pointer touch-none items-center select-none", touch ? "h-11" : "h-5", className)}
     >
       <div ref={track} className="relative h-1 w-full overflow-hidden rounded-full bg-surface-4 transition-[height] duration-200 group-hover:h-1.5">
-        <div className="absolute inset-y-0 left-0 bg-fg-3/40" style={{ width: `${bufPct}%` }} />
+        <div className="absolute inset-y-0 start-0 bg-fg-3/40" style={{ width: `${bufPct}%` }} />
         <div
           className={cn(
-            "absolute inset-y-0 left-0 rounded-full transition-colors",
+            "absolute inset-y-0 start-0 rounded-full transition-colors",
             drag !== null ? "bg-accent" : "bg-fg group-hover:bg-accent",
           )}
           style={{ width: `${pct}%` }}
@@ -113,11 +118,11 @@ export function Slider({
       </div>
       <div
         className={cn(
-          "pointer-events-none absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-fg shadow-[0_1px_4px_rgb(0_0_0/0.4)] transition-opacity",
+          "pointer-events-none absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2 rounded-full bg-fg shadow-[0_1px_4px_rgb(0_0_0/0.4)] transition-opacity",
           touch ? "size-4" : "size-3",
           showThumb || touch || drag !== null ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100",
         )}
-        style={{ left: `${pct}%` }}
+        style={{ insetInlineStart: `${pct}%` }}
       />
     </div>
   );

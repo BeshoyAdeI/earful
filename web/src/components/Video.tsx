@@ -76,7 +76,7 @@ export function VideoSlot({
           onClick={openTheater}
           aria-label={t.video.maximize}
           title={t.video.maximizeKey}
-          className="absolute top-2 right-2 grid size-9 place-items-center rounded-full bg-black/55 text-white backdrop-blur-sm transition-[opacity,transform] duration-200 active:scale-90 md:opacity-0 md:group-hover/video:opacity-100 md:focus-visible:opacity-100"
+          className="absolute top-2 end-2 grid size-9 place-items-center rounded-full bg-black/55 text-white backdrop-blur-sm transition-[opacity,transform] duration-200 active:scale-90 md:opacity-0 md:group-hover/video:opacity-100 md:focus-visible:opacity-100"
         >
           <ArrowsOutIcon size={18} />
         </button>
@@ -104,8 +104,8 @@ export function FloatingVideo() {
           className={cn(
             "group fixed z-30 overflow-hidden rounded-2xl border border-line-strong bg-black shadow-[0_16px_40px_rgb(0_0_0/0.5)]",
             isMd
-              ? "right-4 bottom-[112px] w-72"
-              : "right-3 bottom-[calc(140px+env(safe-area-inset-bottom))] w-44",
+              ? "end-4 bottom-[112px] w-72"
+              : "end-3 bottom-[calc(140px+env(safe-area-inset-bottom))] w-44",
           )}
         >
           <VideoSlot priority={SLOT.floating} className="aspect-video w-full" />
@@ -232,7 +232,7 @@ export function Theater() {
           >
             <div className="pointer-events-auto flex items-start gap-3 pt-3">
               <div className="min-w-0 flex-1 text-white">
-                <p className="truncate text-lg font-semibold tracking-tight md:text-xl">{track.title}</p>
+                <p dir="auto" className="truncate text-lg font-semibold tracking-tight md:text-xl">{track.title}</p>
                 <p className="truncate text-sm text-white/70">{statusText ?? <ArtistLinks track={track} onNavigate={() => void close()} />}</p>
               </div>
               <IconButton

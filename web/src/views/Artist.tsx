@@ -125,7 +125,7 @@ export default function Artist() {
           type="button"
           onClick={() => setFullBio((v) => !v)}
           aria-expanded={fullBio}
-          className={cn("mx-4 mt-4 max-w-[75ch] text-left text-sm text-fg-2 hover:text-fg md:mx-6", !fullBio && "line-clamp-3")}
+          className={cn("mx-4 mt-4 max-w-[75ch] text-start text-sm text-fg-2 hover:text-fg md:mx-6", !fullBio && "line-clamp-3")}
         >
           {page.data.description}
         </button>

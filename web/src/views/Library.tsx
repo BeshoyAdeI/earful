@@ -89,7 +89,7 @@ export default function Library() {
           <button
             type="button"
             onClick={() => setCreating(true)}
-            className="flex h-10 items-center gap-1.5 rounded-full bg-accent pr-4 pl-3 text-sm font-semibold text-accent-ink transition-transform active:scale-[0.97]"
+            className="flex h-10 items-center gap-1.5 rounded-full bg-accent pe-4 ps-3 text-sm font-semibold text-accent-ink transition-transform active:scale-[0.97]"
           >
             <PlusIcon size={18} weight="bold" /> <span className="hidden sm:inline">{t.nav.newPlaylist}</span>
             <span className="sm:hidden">{t.library.newShort}</span>

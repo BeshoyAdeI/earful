@@ -67,11 +67,11 @@ function TopPage({ kind }: { kind: Kind }) {
   const pager = pages > 1 && (
     <nav aria-label={p.pages} className="flex items-center justify-center gap-2">
       <button type="button" className={`${secondary} !px-3`} disabled={page <= 1} onClick={() => goTo(page - 1)} aria-label={p.previousPage}>
-        <CaretLeftIcon size={16} />
+        <CaretLeftIcon size={16} className="rtl:-scale-x-100" />
       </button>
       <span className="min-w-28 text-center font-mono text-sm text-fg-2 tabular-nums">{p.pageOf(page, pages)}</span>
       <button type="button" className={`${secondary} !px-3`} disabled={page >= pages} onClick={() => goTo(page + 1)} aria-label={p.nextPage}>
-        <CaretRightIcon size={16} />
+        <CaretRightIcon size={16} className="rtl:-scale-x-100" />
       </button>
     </nav>
   );
@@ -82,7 +82,7 @@ function TopPage({ kind }: { kind: Kind }) {
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 pb-8 pt-4 md:px-6 md:pt-8">
         <div className="flex flex-col gap-1">
           <Link to={paths.profile} className="inline-flex w-fit items-center gap-1 text-sm font-medium text-fg-2 hover:text-fg">
-            <CaretLeftIcon size={14} /> {p.backToProfile}
+            <CaretLeftIcon size={14} className="rtl:-scale-x-100" /> {p.backToProfile}
           </Link>
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>

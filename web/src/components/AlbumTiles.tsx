@@ -17,7 +17,7 @@ export function AlbumTile({ album, className }: { album: AlbumCard; className?: 
         />
       </span>
       <span className="min-w-0">
-        <span className="block truncate text-sm font-semibold">{album.title}</span>
+        <span dir="auto" className="block truncate text-sm font-semibold">{album.title}</span>
         {sub && <span className="block truncate text-xs text-fg-2">{sub}</span>}
       </span>
     </Link>

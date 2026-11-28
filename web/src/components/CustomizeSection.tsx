@@ -75,8 +75,8 @@ function SwitchRow({ label, body, checked, onChange }: { label: string; body?: s
       >
         <span
           className={cn(
-            "absolute top-1 left-1 size-4 rounded-full transition-transform duration-200 ease-out-expo",
-            checked ? "translate-x-4 bg-accent-ink" : "bg-fg-2",
+            "absolute top-1 start-1 size-4 rounded-full transition-transform duration-200 ease-out-expo",
+            checked ? "translate-x-4 bg-accent-ink rtl:-translate-x-4" : "bg-fg-2",
           )}
         />
       </span>

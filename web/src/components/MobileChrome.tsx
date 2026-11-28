@@ -69,17 +69,17 @@ export function MiniPlayer() {
   return (
     <div className="fixed inset-x-2 bottom-[calc(72px+env(safe-area-inset-bottom))] z-20">
       <div className="island p-1! shadow-[0_10px_30px_rgb(0_0_0/0.35)]">
-        <div className="island-core relative flex h-14 items-center gap-3 overflow-hidden pr-1 pl-1.5">
+        <div className="island-core relative flex h-14 items-center gap-3 overflow-hidden pe-1 ps-1.5">
           <button
             type="button"
             onClick={() => navigate({ hash: NOW_PLAYING_HASH })}
-            className="absolute inset-y-0 left-0 right-12"
+            className="absolute inset-y-0 start-0 end-12"
             aria-label={t.player.openNowPlaying(track.title)}
           />
-          <div className="pointer-events-none flex min-w-0 flex-1 items-center gap-3 text-left">
+          <div className="pointer-events-none flex min-w-0 flex-1 items-center gap-3 text-start">
             <Artwork src={track.thumb} className="size-11 rounded-[10px]" />
             <span className="min-w-0">
-              <span className="block truncate text-sm font-medium">{track.title}</span>
+              <span dir="auto" className="block truncate text-sm font-medium">{track.title}</span>
               <span className={cn("block truncate text-xs", status === "error" ? "text-danger" : "text-fg-2")}>
                 {statusText ?? <ArtistLinks track={track} />}
               </span>

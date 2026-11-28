@@ -103,7 +103,7 @@ export function Transport({ big = false, onQueue, queueOpen = false }: { big?: b
       </IconButton>
       )}
       <IconButton label={t.player.previous} size={big ? "lg" : "md"} onClick={p.prev} disabled={!hasTrack} className="text-fg">
-        <SkipBackIcon size={iconSize} weight="fill" />
+        <SkipBackIcon size={iconSize} weight="fill" className="rtl:-scale-x-100" />
       </IconButton>
       <PlayDisc
         label={p.status === "playing" ? t.common.pause : t.common.play}
@@ -114,7 +114,7 @@ export function Transport({ big = false, onQueue, queueOpen = false }: { big?: b
         <PlayPauseIcon size={big ? 30 : 20} />
       </PlayDisc>
       <IconButton label={t.player.next} size={big ? "lg" : "md"} onClick={p.next} disabled={!hasTrack} className="text-fg">
-        <SkipForwardIcon size={iconSize} weight="fill" />
+        <SkipForwardIcon size={iconSize} weight="fill" className="rtl:-scale-x-100" />
       </IconButton>
       {big && onQueue ? (
         <IconButton label={queueOpen ? t.nowPlaying.backToPlayer : t.nowPlaying.showQueue} active={queueOpen} size="lg" onClick={onQueue}>
@@ -145,8 +145,8 @@ export function Scrubber({ touch = false, className }: { touch?: boolean; classN
   const [scrub, setScrub] = useState<number | null>(null);
   const shown = scrub ?? position;
 
-  const time = <span className="w-10 shrink-0 font-mono text-[11px] text-fg-3 tabular-nums">{formatTime(shown)}</span>;
-  const total = <span className="w-10 shrink-0 text-right font-mono text-[11px] text-fg-3 tabular-nums">{formatTime(duration)}</span>;
+  const time = <span dir="ltr" className="w-10 shrink-0 font-mono text-[11px] text-fg-3 tabular-nums">{formatTime(shown)}</span>;
+  const total = <span dir="ltr" className="w-10 shrink-0 text-end rtl:text-start font-mono text-[11px] text-fg-3 tabular-nums">{formatTime(duration)}</span>;
 
   if (touch) {
     return (
@@ -161,7 +161,7 @@ export function Scrubber({ touch = false, className }: { touch?: boolean; classN
   }
   return (
     <div className={cn("flex items-center gap-2", className)}>
-      <span className="text-right">{time}</span>
+      <span className="text-end">{time}</span>
       <Slider label={t.player.progress} value={position} max={duration} buffered={buffered} onChange={seek} onScrub={setScrub} step={5} valueText={formatTime} className="flex-1" />
       {total}
     </div>

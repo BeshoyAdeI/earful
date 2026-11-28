@@ -3,7 +3,7 @@
  * They are kept as keys and translated when sent, so each device gets its own language.
  */
 
-export type Lang = "en" | "pt-BR";
+export type Lang = "en" | "pt-BR" | "ar";
 type Params = Record<string, string | number>;
 
 const en = {
@@ -134,7 +134,70 @@ const pt: Record<MsgKey, string> = {
   ffmpegPackage: "Pacote do FFmpeg inesperado.",
 };
 
-const CATALOG: Record<Lang, Record<MsgKey, string>> = { en, "pt-BR": pt };
+const ar: Record<MsgKey, string> = {
+  invalidPlay: "حدث الاستماع مش صحيح.",
+  invalidCover: "رابط الغلاف مش صحيح.",
+  coverUnavailable: "معرفناش نحمّل الغلاف.",
+  invalidStatsRange: "فترة الإحصائيات مش صحيحة.",
+  discordPaused: "واقف مؤقتًا",
+  discordYoutube: "اسمع على YouTube",
+  discordSetting: "ابعت قيمة التفعيل: true أو false.",
+  discordSettingsFailed: "معرفناش نحفظ إعداد Discord.",
+  invalidVideoId: "معرّف الفيديو مش صحيح.",
+  emptyQuery: "اكتب أي حاجة عشان تدوّر.",
+  searchFailed: "البحث مش شغال دلوقتي ({detail}). جرّب تاني بعد شوية.",
+  missingTitle: "اكتب اسم الأغنية.",
+  notBackup: "الملف ده مش نسخة احتياطية من Earful.",
+  syncLocalOnly: "مزامنة الموبايل بتتظبط بس من الكمبيوتر اللي شغّال عليه Earful.",
+  newerBackup: "النسخة الاحتياطية دي من إصدار أحدث من Earful. حدّث التطبيق عشان تستورد منها.",
+  idMismatch: "المعرّف مش مطابق.",
+  tracksRequired: "ابعت قايمة أغاني.",
+  invalidCacheDays: "اختار مدة صحيحة لحفظ الكاش.",
+  incompleteAudio: "تحميل الصوت ماكملش.",
+  invalidGenre: "النوع مش صحيح.",
+  invalidOffset: "المكان مش صحيح.",
+  noLyrics: "مفيش كلمات للأغنية دي",
+  lyricsUnavailable: "معرفناش نحمّل الكلمات.",
+  invalidArtist: "الفنان مش صحيح.",
+  routeNotFound: "المسار مش موجود.",
+  noFreePort: "مفيش بورت فاضي بين {from} و{to}.",
+  invalidTrack: "الأغنية مش صحيحة.",
+  playlistNotFound: "البلاي ليست مش موجودة.",
+  playlistNameRequired: "اكتب اسم للبلاي ليست.",
+  genresUnavailable: "معرفناش نحمّل الأنواع دلوقتي. جرّب تاني.",
+  genreUnavailable: "معرفناش نفتح النوع ده دلوقتي. جرّب تاني.",
+  genreEmpty: "مفيش حاجة للنوع ده.",
+  artistUnavailable: "معرفناش نفتح الفنان ده دلوقتي. جرّب تاني.",
+  artistNotFound: "الفنان مش موجود.",
+  albumUnavailable: "معرفناش نفتح الألبوم ده دلوقتي. جرّب تاني.",
+  albumNotFound: "الألبوم مش موجود.",
+  invalidAlbum: "الألبوم مش صحيح.",
+  ytdlpMissing: "yt-dlp مش موجود على الكمبيوتر ده. افتح الإعدادات في Earful عشان تنزّله.",
+  ytdlpTimeout: "yt-dlp اتأخر قوي في الرد.",
+  ytdlpCantRun: "معرفناش نشغّل yt-dlp ({error}). افتح الإعدادات في Earful.",
+  botCheck: "YouTube بيطلب من الاتصال ده يثبت إنه مش روبوت. لو شغّال VPN اقفله وجرّب تاني.",
+  videoUnavailable: "الفيديو ده مش متاح على YouTube.",
+  ageRestricted: "الفيديو ده مقيّد بالسن. محتاج كوكيز من حساب مسجّل دخول.",
+  ytdlpFailed: "yt-dlp فشل.",
+  ytdlpOutdated: "{detail} ممكن YouTube يكون اتغيّر: حدّث yt-dlp من الإعدادات.",
+  noAudio: "مفيش صيغة صوت متاحة للفيديو ده.",
+  noVideo: "مفيش صيغة فيديو تتشغّل للأغنية دي.",
+  noSdVideo: "الفيديو ده مالوش نسخة SD مدمجة. استخدم HD.",
+  streamRefused: "YouTube رفض البث (HTTP {status}). جرّب تحدّث yt-dlp من الإعدادات.",
+  noWinget: "yt-dlp مش موجود وwinget مش متاح. نزّله بنفسك: https://github.com/yt-dlp/yt-dlp",
+  installingYtdlp: "بنثبّت yt-dlp",
+  updatingYtdlp: "بنحدّث yt-dlp",
+  directUpdateFailed: "التحديث المباشر فشل، هنجرّب winget",
+  downloadingTools: "بنحمّل yt-dlp وDeno من GitHub",
+  alreadyLatest: "عندك آخر إصدار ({version})",
+  ytdlpReady: "yt-dlp {version} جاهز للاستخدام",
+  updateFailed: "معرفناش نحدّث yt-dlp.",
+  toolMissing: "{tool} مش موجود على الكمبيوتر ده.",
+  downloadFailed: "تحميل {tool} فشل (HTTP {status}).",
+  ffmpegPackage: "حزمة FFmpeg مش متوقعة.",
+};
+
+const CATALOG: Record<Lang, Record<MsgKey, string>> = { en, "pt-BR": pt, ar };
 
 /** A message translated when it is sent: a key plus the values for its {placeholders}. */
 export interface Msg {
@@ -152,7 +215,7 @@ export function tr(lang: Lang, text: Text): string {
   return CATALOG[lang][text.key].replace(/\{(\w+)\}/g, (all, name: string) => String(text.params?.[name] ?? all));
 }
 
-export const isLang = (v: unknown): v is Lang => v === "en" || v === "pt-BR";
+export const isLang = (v: unknown): v is Lang => v === "en" || v === "pt-BR" || v === "ar";
 
 /** The language a request asked for. The app always says; anything else (media elements, curl) gets English. */
 export function langOf(req: { headers: Record<string, string | string[] | undefined> }): Lang {
@@ -161,4 +224,4 @@ export function langOf(req: { headers: Record<string, string | string[] | undefi
 }
 
 /** The code YouTube Music uses for its own words (genre names, artist bios). */
-export const youtubeLang = (lang: Lang) => (lang === "pt-BR" ? "pt" : "en");
+export const youtubeLang = (lang: Lang) => (lang === "pt-BR" ? "pt" : lang === "ar" ? "ar" : "en");

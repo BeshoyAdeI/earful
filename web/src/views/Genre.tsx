@@ -73,7 +73,7 @@ function GenreBody({ id, lang }: { id: string; lang: Lang }) {
       )}
     >
       {label}
-      {count !== undefined && <span className="ml-1.5 font-mono text-xs opacity-60">{count}</span>}
+      {count !== undefined && <span dir="ltr" className="ms-1.5 font-mono text-xs opacity-60">{count}</span>}
     </button>
   );
 
@@ -121,7 +121,7 @@ function GenreBody({ id, lang }: { id: string; lang: Lang }) {
                       />
                     </span>
                     <span className="min-w-0">
-                      <span className="block truncate text-sm font-semibold">{a.name}</span>
+                      <span dir="auto" className="block truncate text-sm font-semibold">{a.name}</span>
                       <span className="block truncate text-xs text-fg-2">{a.hits.join(" · ")}</span>
                     </span>
                   </Link>

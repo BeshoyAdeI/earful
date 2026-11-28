@@ -76,16 +76,16 @@ export default function Album() {
           ) : (
             <span className="skeleton size-44 shrink-0 rounded-[18px] md:size-52" />
           )}
-          <div className="flex min-w-0 flex-col items-center gap-2 text-center md:items-start md:text-left">
+          <div className="flex min-w-0 flex-col items-center gap-2 text-center md:items-start md:text-start">
             {album?.kind && <span className="text-xs font-medium text-fg-2">{album.kind}</span>}
             <h1 className="max-w-full text-[28px] leading-[1.1] font-bold tracking-tight break-words md:text-5xl">{title}</h1>
             {album?.artist &&
               (album.artistId ? (
                 <Link to={paths.artist(album.artistId)} state={{ name: album.artist }} className="font-medium hover:underline">
-                  {album.artist}
+                  <bdi>{album.artist}</bdi>
                 </Link>
               ) : (
-                <span className="font-medium">{album.artist}</span>
+                <span dir="auto" className="font-medium">{album.artist}</span>
               ))}
             {album?.info && <p className="font-mono text-[13px] text-fg-2">{album.info}</p>}
           </div>
@@ -108,16 +108,16 @@ export default function Album() {
           {saved ? (
             <Link
               to={paths.playlist(saved)}
-              className="ml-1 flex h-11 items-center gap-2 rounded-full bg-accent-soft px-4 text-sm font-medium text-accent-text"
+              className="ms-1 flex h-11 items-center gap-2 rounded-full bg-accent-soft px-4 text-sm font-medium text-accent-text"
             >
-              {t.album.openPlaylist} <ArrowRightIcon size={16} />
+              {t.album.openPlaylist} <ArrowRightIcon size={16} className="rtl:-scale-x-100" />
             </Link>
           ) : (
             <button
               type="button"
               disabled={saving}
               onClick={() => void save()}
-              className="ml-1 flex h-11 items-center gap-2 rounded-full bg-surface-3 px-4 text-sm font-medium transition-transform hover:bg-surface-4 active:scale-[0.97] disabled:opacity-60"
+              className="ms-1 flex h-11 items-center gap-2 rounded-full bg-surface-3 px-4 text-sm font-medium transition-transform hover:bg-surface-4 active:scale-[0.97] disabled:opacity-60"
             >
               <PlaylistIcon size={18} /> {t.album.saveAsPlaylist}
             </button>

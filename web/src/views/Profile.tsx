@@ -35,7 +35,7 @@ function ProfileHeader({ firstPlayAt }: { firstPlayAt: number | null }) {
         <h1 className="mb-1 text-sm font-medium text-fg-2">{t.profile.title}</h1>
         {draft === null ? (
           <button type="button" aria-label={t.profile.editName} onClick={() => setDraft(name)}
-            className="group flex max-w-full items-center gap-2 text-left text-3xl font-semibold tracking-tight hover:text-accent-text sm:text-4xl">
+            className="group flex max-w-full items-center gap-2 text-start text-3xl font-semibold tracking-tight hover:text-accent-text sm:text-4xl">
             <bdi className="truncate">{name}</bdi>
             <PencilSimpleIcon size={17} className="shrink-0 text-fg-2 group-hover:text-accent-text" />
           </button>
@@ -82,7 +82,7 @@ function Totals({ stats }: { stats: Stats }) {
       {tiles.map(([label, value]) => (
         <div key={label} className={`${card} p-3 sm:p-4`}>
           <dt className="text-sm text-fg-2">{label}</dt>
-          <dd className="mt-1 break-words font-mono text-xl font-semibold tabular-nums">{value.toLocaleString(t.locale)}</dd>
+          <dd dir="ltr" className="mt-1 break-words font-mono text-xl font-semibold tabular-nums">{value.toLocaleString(t.locale)}</dd>
         </div>
       ))}
     </dl>
@@ -96,7 +96,7 @@ function ShowAll({ kind }: { kind: "songs" | "artists" | "albums" }) {
   const t = useT();
   return (
     <Link to={paths.profileTop(kind)} className={`${secondary} w-fit`}>
-      {t.profile.showAll} <CaretRightIcon size={14} />
+      {t.profile.showAll} <CaretRightIcon size={14} className="rtl:-scale-x-100" />
     </Link>
   );
 }
@@ -115,7 +115,7 @@ function Rankings({ stats }: { stats: Stats }) {
           <Artwork src={top.thumb} className="aspect-square w-[30%] max-w-44 rounded-[16px]" iconSize={32} />
           <div className="min-w-0">
             <h2 className="text-sm font-medium text-accent-text">{p.topArtist}</h2>
-            <p className="mt-1 break-words text-2xl font-semibold tracking-tight sm:text-4xl"><ArtistName artist={top} /></p>
+            <p dir="auto" className="mt-1 break-words text-2xl font-semibold tracking-tight sm:text-4xl"><ArtistName artist={top} /></p>
             <p className="mt-2 font-mono text-sm text-fg-2 tabular-nums">{p.chartValue(playCount(top.plays, t), minutesListened(top.seconds, t))}</p>
           </div>
         </section>

@@ -196,7 +196,7 @@ export function SpotifyImport() {
                 ] as const
               ).map(([key, n, label]) => (
                 <li key={key} className="rounded-[12px] bg-surface-2 px-2 py-2.5">
-                  <span className="block font-mono text-lg font-semibold tabular-nums">{n}</span>
+                  <span dir="ltr" className="block font-mono text-lg font-semibold tabular-nums">{n}</span>
                   <span className="block text-xs text-fg-2">{label}</span>
                 </li>
               ))}
@@ -220,7 +220,7 @@ export function SpotifyImport() {
                     const song = data.songs.get(key)!;
                     return (
                       <li key={key} className="truncate px-1 py-0.5">
-                        {song.title} <span className="text-fg-3">· {song.artist}</span>
+                        <bdi>{song.title}</bdi> <span className="text-fg-3">· <bdi>{song.artist}</bdi></span>
                       </li>
                     );
                   })}

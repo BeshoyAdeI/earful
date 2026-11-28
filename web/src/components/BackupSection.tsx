@@ -113,7 +113,7 @@ export function BackupSection() {
               ["plays", s.plays, t.backup.listensWord(s.plays), null],
             ].map(([key, n, label, sub]) => (
               <li key={key} className="rounded-[12px] bg-surface-2 px-2 py-2.5">
-                <span className="block font-mono text-lg font-semibold tabular-nums">{n}</span>
+                <span dir="ltr" className="block font-mono text-lg font-semibold tabular-nums">{n}</span>
                 <span className="block text-xs text-fg-2">{label}</span>
                 {sub && <span className="block text-[11px] text-fg-3">{sub}</span>}
               </li>
@@ -137,7 +137,7 @@ export function BackupSection() {
                   setConfirmReplace(false);
                 }}
                 className={cn(
-                  "flex items-start gap-3 rounded-[12px] p-3 text-left ring-1 transition-colors",
+                  "flex items-start gap-3 rounded-[12px] p-3 text-start ring-1 transition-colors",
                   mode === value ? "bg-accent-soft ring-accent/50" : "ring-line hover:bg-surface-2",
                 )}
               >

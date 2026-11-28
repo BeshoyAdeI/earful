@@ -1,6 +1,7 @@
 import { ClockIcon, DotsThreeIcon, DownloadSimpleIcon, HeartIcon, VideoCameraIcon } from "@phosphor-icons/react";
 import { memo, type MouseEvent } from "react";
 import { useT } from "../i18n";
+import { buttonMenuX } from "../lib/dir";
 import { cn, formatTime } from "../lib/format";
 import type { Track } from "../lib/types";
 import { selectCurrent, usePlayer } from "../player/player";
@@ -59,7 +60,7 @@ const TrackRow = memo(function TrackRow({ track, position, onPlay, playlistId, s
     e.stopPropagation();
     const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
     const fromButton = e.type === "click";
-    openMenu({ track, playlistId, x: fromButton ? r.right - 256 : e.clientX, y: fromButton ? r.bottom + 6 : e.clientY });
+    openMenu({ track, playlistId, x: fromButton ? buttonMenuX(r) : e.clientX, y: fromButton ? r.bottom + 6 : e.clientY });
   };
 
   return (
@@ -79,7 +80,7 @@ const TrackRow = memo(function TrackRow({ track, position, onPlay, playlistId, s
         className="absolute inset-0 rounded-xl focus-visible:outline-offset-[-2px]"
       />
 
-      <span className="pointer-events-none hidden justify-center font-mono text-[13px] text-fg-3 tabular-nums md:flex">
+      <span dir="ltr" className="pointer-events-none hidden justify-center font-mono text-[13px] text-fg-3 tabular-nums md:flex">
         {isCurrent ? <Equalizer live={isPlaying} /> : position + 1}
       </span>
 
@@ -94,11 +95,11 @@ const TrackRow = memo(function TrackRow({ track, position, onPlay, playlistId, s
 
       <div className="pointer-events-none min-w-0">
         <p className={cn("truncate text-[15px] leading-tight font-medium", isCurrent ? "text-accent-text" : "text-fg")}>
-          {track.title}
+          <bdi>{track.title}</bdi>
         </p>
         <p className="mt-0.5 flex items-center gap-1.5 truncate text-[13px] text-fg-2">
           {track.kind === "video" && <VideoCameraIcon size={13} className="shrink-0 text-fg-3" aria-label={t.common.video} />}
-          <span className="truncate"><ArtistLinks track={track} fallback={t.common.youtube} /></span>
+          <span dir="auto" className="truncate"><ArtistLinks track={track} fallback={t.common.youtube} /></span>
           <DownloadStatus track={track} />
           {track.offline && <span className="shrink-0 rounded-full bg-surface-3 px-1.5 py-0.5 text-[10px]">{t.offline[track.offline]}</span>}
         </p>
@@ -120,7 +121,7 @@ const TrackRow = memo(function TrackRow({ track, position, onPlay, playlistId, s
         >
           <HeartIcon size={17} weight={isFavorite ? "fill" : "regular"} />
         </button>
-        <span className="pointer-events-none w-11 text-right font-mono text-[13px] text-fg-3 tabular-nums">
+        <span dir="ltr" className="pointer-events-none w-11 text-end rtl:text-start font-mono text-[13px] text-fg-3 tabular-nums">
           {track.duration ? formatTime(track.duration) : ""}
         </span>
       </div>
@@ -170,7 +171,7 @@ export function TrackList({ tracks, context, playlistId, showAlbum: albumWanted 
           <span />
           <span>{t.trackList.title}</span>
           {showAlbum && <span className="hidden lg:block">{t.trackList.album}</span>}
-          <span className="flex w-[84px] justify-end pr-0.5">
+          <span className="flex w-[84px] justify-end pe-0.5">
             <ClockIcon size={15} aria-label={t.trackList.duration} />
           </span>
           <span className="w-9" />

@@ -33,7 +33,7 @@ function Shortcut({
   return (
     <div
       onContextMenu={playlistId ? playlistMenuAt(playlistId) : undefined}
-      className="group relative flex h-14 items-center gap-3 overflow-hidden rounded-[12px] bg-surface-2 pr-2 transition-colors hover:bg-surface-3 md:h-16"
+      className="group relative flex h-14 items-center gap-3 overflow-hidden rounded-[12px] bg-surface-2 pe-2 transition-colors hover:bg-surface-3 md:h-16"
     >
       <Link to={to} className="absolute inset-0" aria-label={label} />
       <span className="pointer-events-none size-14 shrink-0 overflow-hidden md:size-16">{cover}</span>
@@ -55,17 +55,17 @@ function Shortcut({
 function RecentCard({ track, onPlay }: { track: Track; onPlay: () => void }) {
   const t = useT();
   return (
-    <div className="group relative flex w-36 shrink-0 snap-start flex-col gap-2 text-left md:w-44">
+    <div className="group relative flex w-36 shrink-0 snap-start flex-col gap-2 text-start md:w-44">
       <button type="button" onClick={onPlay} aria-label={t.common.playX(track.title)} className="peer absolute inset-0" />
       <span className="pointer-events-none relative block peer-focus-visible:[&>span]:opacity-100">
         <Artwork src={track.art} fallback={track.thumb} className="aspect-square w-full rounded-[14px]" />
-        <span className="absolute right-2 bottom-2 grid size-11 translate-y-1 place-items-center rounded-full bg-accent text-accent-ink opacity-0 shadow-[0_8px_20px_rgb(0_0_0/0.4)] transition-[opacity,transform] duration-200 ease-out-expo group-hover:translate-y-0 group-hover:opacity-100">
+        <span className="absolute end-2 bottom-2 grid size-11 translate-y-1 place-items-center rounded-full bg-accent text-accent-ink opacity-0 shadow-[0_8px_20px_rgb(0_0_0/0.4)] transition-[opacity,transform] duration-200 ease-out-expo group-hover:translate-y-0 group-hover:opacity-100">
           <PlayIcon size={20} weight="fill" />
         </span>
       </span>
       <span className="pointer-events-none min-w-0">
-        <span className="block truncate text-sm font-medium">{track.title}</span>
-        <span className="block truncate text-xs text-fg-2"><ArtistLinks track={track} /></span>
+        <span dir="auto" className="block truncate text-sm font-medium">{track.title}</span>
+        <span dir="auto" className="block truncate text-xs text-fg-2"><ArtistLinks track={track} /></span>
       </span>
     </div>
   );
@@ -102,7 +102,7 @@ export default function Home() {
           <button
             type="button"
             onClick={() => navigate(paths.search)}
-            className="flex h-12 items-center gap-2 rounded-full bg-accent pr-6 pl-5 font-semibold text-accent-ink transition-transform active:scale-[0.97]"
+            className="flex h-12 items-center gap-2 rounded-full bg-accent pe-6 ps-5 font-semibold text-accent-ink transition-transform active:scale-[0.97]"
           >
             <MagnifyingGlassIcon size={20} weight="bold" /> {t.common.searchMusic}
           </button>

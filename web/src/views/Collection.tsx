@@ -84,7 +84,7 @@ export default function Collection({ kind }: Props) {
             iconSize={64}
             className="size-44 shrink-0 rounded-[18px] shadow-[0_24px_60px_rgb(0_0_0/0.4)] md:size-52"
           />
-          <div className="flex min-w-0 flex-col items-center gap-2 text-center md:items-start md:text-left">
+          <div className="flex min-w-0 flex-col items-center gap-2 text-center md:items-start md:text-start">
             {kind !== "offline" && <span className="hidden text-xs font-medium text-fg-2 md:block">{label}</span>}
             <h1 className="max-w-full text-[28px] leading-[1.1] font-bold tracking-tight break-words md:text-5xl lg:text-6xl">{name}</h1>
             {kind === "offline" && <p className="text-sm text-fg-2">{t.offline.subtitle}</p>}
@@ -163,7 +163,7 @@ export default function Collection({ kind }: Props) {
                 setMoreOpen(false);
                 void sharePlaylistFile(name, tracks, playlist?.id);
               }}
-              className="flex items-center gap-3 rounded-xl px-3 py-3 text-left hover:bg-surface-3"
+              className="flex items-center gap-3 rounded-xl px-3 py-3 text-start hover:bg-surface-3"
             >
               <ExportIcon size={18} className="text-fg-2" /> {t.playlistFile.share}
             </button>
@@ -175,7 +175,7 @@ export default function Collection({ kind }: Props) {
                     setMoreOpen(false);
                     setRenaming(true);
                   }}
-                  className="flex items-center gap-3 rounded-xl px-3 py-3 text-left hover:bg-surface-3"
+                  className="flex items-center gap-3 rounded-xl px-3 py-3 text-start hover:bg-surface-3"
                 >
                   <PencilSimpleIcon size={18} className="text-fg-2" /> {t.collection.rename}
                 </button>
@@ -185,7 +185,7 @@ export default function Collection({ kind }: Props) {
                     setMoreOpen(false);
                     setConfirmDelete(true);
                   }}
-                  className="flex items-center gap-3 rounded-xl px-3 py-3 text-left text-danger hover:bg-surface-3"
+                  className="flex items-center gap-3 rounded-xl px-3 py-3 text-start text-danger hover:bg-surface-3"
                 >
                   <TrashIcon size={18} /> {t.collection.deletePlaylist}
                 </button>

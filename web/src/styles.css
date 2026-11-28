@@ -71,8 +71,8 @@
   --color-accent-soft: var(--accent-soft);
   --color-scrim: var(--scrim);
   --color-danger: var(--danger);
-  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono Variable", ui-monospace, "SFMono-Regular", monospace;
+  --font-sans: "Geist Variable", "Cairo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", "Cairo Variable", ui-monospace, "SFMono-Regular", monospace;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --radius-tile: 14px;
   --radius-art: 10px;

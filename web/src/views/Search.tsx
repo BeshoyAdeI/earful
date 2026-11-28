@@ -208,7 +208,7 @@ export default function Search() {
           <label htmlFor="search-input" className="sr-only">
             {t.search.inputLabel}
           </label>
-          <MagnifyingGlassIcon size={20} className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-fg-2" />
+          <MagnifyingGlassIcon size={20} className="pointer-events-none absolute top-1/2 start-4 -translate-y-1/2 text-fg-2" />
           <input
             id="search-input"
             ref={input}
@@ -219,9 +219,9 @@ export default function Search() {
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder={t.search.placeholder}
-            className="h-12 w-full rounded-full border border-line-strong bg-surface-2 pr-24 pl-12 text-[16px] placeholder:text-fg-3 focus:border-accent focus:bg-surface-1 focus:outline-none md:h-13 [&::-webkit-search-cancel-button]:hidden"
+            className="h-12 w-full rounded-full border border-line-strong bg-surface-2 pe-24 ps-12 text-[16px] placeholder:text-fg-3 focus:border-accent focus:bg-surface-1 focus:outline-none md:h-13 [&::-webkit-search-cancel-button]:hidden"
           />
-          <div className="absolute top-1/2 right-2 flex -translate-y-1/2 items-center gap-2">
+          <div className="absolute top-1/2 end-2 flex -translate-y-1/2 items-center gap-2">
             {!text && <kbd className="kbd hidden md:inline">/</kbd>}
             {text && (
               <button
@@ -251,7 +251,7 @@ export default function Search() {
               <span className="font-medium">{t.search.searchSeparately(listTerms.length)}</span>
               <span className="block truncate text-fg-2">{listTerms.join(" · ")}</span>
             </span>
-            <ArrowRightIcon size={18} className="shrink-0 text-fg-2" />
+            <ArrowRightIcon size={18} className="shrink-0 text-fg-2 rtl:-scale-x-100" />
           </Link>
         )}
 
@@ -267,7 +267,7 @@ export default function Search() {
                 }}
                 className="flex h-8 shrink-0 items-center gap-1.5 rounded-full bg-surface-2 px-3 text-[13px] text-fg-2 ring-1 ring-line transition-colors hover:text-fg"
               >
-                <ArrowUpLeftIcon size={13} className="text-fg-3" /> {s}
+                <ArrowUpLeftIcon size={13} className="text-fg-3 rtl:-scale-x-100" /> {s}
               </button>
             ))}
           </div>
@@ -317,14 +317,14 @@ export default function Search() {
               <button
                 type="button"
                 onClick={() => playTrack(linkTrack)}
-                className="flex w-full items-center gap-4 rounded-[16px] bg-surface-2 p-3 text-left ring-1 ring-line transition-colors hover:bg-surface-3"
+                className="flex w-full items-center gap-4 rounded-[16px] bg-surface-2 p-3 text-start ring-1 ring-line transition-colors hover:bg-surface-3"
               >
                 <Artwork src={linkTrack.thumb} className="aspect-video w-28 rounded-[10px] md:w-36" />
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center gap-1.5 text-xs font-medium text-accent-text">
                     <LinkIcon size={14} /> {t.search.youtubeLink}
                   </span>
-                  <span className="mt-1 line-clamp-2 font-medium">{linkTrack.title}</span>
+                  <span dir="auto" className="mt-1 line-clamp-2 font-medium">{linkTrack.title}</span>
                 </span>
                 <span className="grid size-12 shrink-0 place-items-center rounded-full bg-accent text-accent-ink">
                   <PlayIcon size={22} weight="fill" />

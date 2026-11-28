@@ -1,3 +1,4 @@
+import { isDocRtl } from "../lib/dir";
 import { Capacitor } from "@capacitor/core";
 import {
   ArrowLeftIcon,
@@ -82,7 +83,7 @@ function TrackHeading({ track, large = false, onArtistNavigate }: { track: Track
   return (
     <div className="flex items-center gap-3">
       <div className="min-w-0 flex-1">
-        <h2 className={cn("truncate font-semibold tracking-tight", large ? "text-[22px] leading-tight" : "text-lg")}>{track.title}</h2>
+        <h2 dir="auto" className={cn("truncate font-semibold tracking-tight", large ? "text-[22px] leading-tight" : "text-lg")}>{track.title}</h2>
         <p className={cn("truncate", large ? "text-base" : "text-sm", status === "error" ? "text-danger" : "text-fg-2")}>
           {statusText ?? (
             <>
@@ -128,8 +129,8 @@ function PanelBody({ tab, slot, onArtistNavigate }: { tab: PanelTab; slot: numbe
           <div className="flex items-center gap-3">
             <Artwork src={nextUp.thumb} className="size-10 rounded-[8px]" />
             <div className="min-w-0">
-              <p className="truncate text-sm font-medium">{nextUp.title}</p>
-              <p className="truncate text-xs text-fg-2"><ArtistLinks track={nextUp} onNavigate={onArtistNavigate} /></p>
+              <p dir="auto" className="truncate text-sm font-medium">{nextUp.title}</p>
+              <p dir="auto" className="truncate text-xs text-fg-2"><ArtistLinks track={nextUp} onNavigate={onArtistNavigate} /></p>
             </div>
           </div>
         </div>
@@ -218,11 +219,11 @@ export function PanelDrawer() {
           <motion.aside
             aria-label={t.nowPlaying.panel}
             data-escape-closes
-            initial={reduce ? { opacity: 0 } : { x: "105%" }}
+            initial={reduce ? { opacity: 0 } : { x: isDocRtl() ? "-105%" : "105%" }}
             animate={{ x: 0, opacity: 1 }}
-            exit={reduce ? { opacity: 0 } : { x: "105%" }}
+            exit={reduce ? { opacity: 0 } : { x: isDocRtl() ? "-105%" : "105%" }}
             transition={{ type: "spring", stiffness: 380, damping: 38 }}
-            className="island drawer-top absolute right-2 bottom-2 flex w-[380px] max-w-[calc(100vw-16px)]"
+            className="island drawer-top absolute end-2 bottom-2 flex w-[380px] max-w-[calc(100vw-16px)]"
           >
             <div className="island-core flex w-full flex-col overflow-hidden">
               <div className="flex h-16 shrink-0 items-center justify-between px-3">
@@ -287,14 +288,14 @@ export function NowPlayingSheet({ open, onClose }: { open: boolean; onClose: () 
               className="flex h-14 shrink-0 touch-none items-center justify-between"
               onPointerDown={(e) => { if (!(e.target as Element).closest("button")) drag.start(e); }}
             >
-              <IconButton label={t.common.close} onClick={onClose} className="-ml-2 text-fg">
+              <IconButton label={t.common.close} onClick={onClose} className="-ms-2 text-fg">
                 <CaretDownIcon size={24} />
               </IconButton>
               <div className="pointer-events-none absolute left-1/2 h-1 w-10 -translate-x-1/2 rounded-full bg-fg-3/50" />
               <div className="flex-1" />
               {view === "queue" ? (
-                <IconButton label={t.nowPlaying.backToPlayer} onClick={() => setView("player")} className="-mr-2 text-fg">
-                  <ArrowLeftIcon size={22} />
+                <IconButton label={t.nowPlaying.backToPlayer} onClick={() => setView("player")} className="-me-2 text-fg">
+                  <ArrowLeftIcon size={22} className="rtl:-scale-x-100" />
                 </IconButton>
               ) : native && <ModeSwitch />}
             </div>
@@ -329,7 +330,7 @@ export function NowPlayingSheet({ open, onClose }: { open: boolean; onClose: () 
                   aria-label={t.lyrics.title}
                   className="mb-[calc(16px+env(safe-area-inset-bottom))] flex h-[72dvh] scroll-mt-2 flex-col rounded-[20px] bg-surface-1/80 px-2 pt-3 ring-1 ring-line backdrop-blur"
                 >
-                  <h3 className="px-2 pb-1 text-sm font-semibold">{t.lyrics.title}</h3>
+                  <h3 dir="auto" className="px-2 pb-1 text-sm font-semibold">{t.lyrics.title}</h3>
                   <div className="min-h-0 flex-1">
                     <LyricsView track={track} />
                   </div>

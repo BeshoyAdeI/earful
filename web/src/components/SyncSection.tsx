@@ -143,8 +143,8 @@ function HostPanel({ host, open }: { host: ReturnType<typeof useSyncHost>; open:
           >
             <span
               className={cn(
-                "absolute top-1 left-1 size-4 rounded-full transition-transform duration-200 ease-out-expo",
-                status.enabled ? "translate-x-4 bg-accent-ink" : "bg-fg-2",
+                "absolute top-1 start-1 size-4 rounded-full transition-transform duration-200 ease-out-expo",
+                status.enabled ? "translate-x-4 bg-accent-ink rtl:-translate-x-4" : "bg-fg-2",
               )}
             />
           </span>
@@ -169,12 +169,12 @@ function HostPanel({ host, open }: { host: ReturnType<typeof useSyncHost>; open:
                   <div className="rounded-[12px] bg-surface-2 px-3 py-2.5">
                     <span className="block text-xs text-fg-3">{t.sync.address}</span>
                     {status.addresses.map((a) => (
-                      <span key={a} className="block font-mono text-sm font-semibold select-all">{a}</span>
+                      <span dir="ltr" key={a} className="block font-mono text-sm font-semibold select-all">{a}</span>
                     ))}
                   </div>
                   <div className="rounded-[12px] bg-surface-2 px-3 py-2.5">
                     <span className="block text-xs text-fg-3">{t.sync.code}</span>
-                    <span className="block font-mono text-sm font-semibold tracking-wide select-all">{status.code}</span>
+                    <span dir="ltr" className="block font-mono text-sm font-semibold tracking-wide select-all">{status.code}</span>
                   </div>
                 </div>
               </>

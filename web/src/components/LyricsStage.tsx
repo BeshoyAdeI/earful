@@ -74,7 +74,7 @@ export function LyricsStage() {
           <header className="relative flex items-center gap-3 px-4 pt-4 md:px-8 md:pt-6">
             {track.thumb && <img src={track.thumb} alt="" className="size-12 rounded-[10px] object-cover shadow-lg" />}
             <div className="min-w-0 flex-1">
-              <p className="truncate font-semibold">{track.title}</p>
+              <p dir="auto" className="truncate font-semibold">{track.title}</p>
               <p className="truncate text-sm text-fg-2">
                 <ArtistLinks track={track} onNavigate={() => setOpen(false)} />
               </p>

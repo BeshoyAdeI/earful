@@ -50,10 +50,10 @@ export function PageHeader({
         <IconButton
           label={attention ? t.nav.settingsUpdate : t.nav.settings}
           onClick={() => setSettingsOpen(true)}
-          className="-mr-2 md:hidden"
+          className="-me-2 md:hidden"
         >
           <GearSixIcon size={22} />
-          {attention && <span className="absolute top-2 right-2 size-2 rounded-full bg-accent ring-2 ring-bg" />}
+          {attention && <span className="absolute top-2 end-2 size-2 rounded-full bg-accent ring-2 ring-bg" />}
         </IconButton>
       </div>
     </header>
@@ -82,7 +82,7 @@ export function BackButton({ fallback, label }: { fallback: string; label?: stri
       onClick={() => ((window.history.state as { idx?: number } | null)?.idx ? navigate(-1) : navigate(fallback))}
       className="flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-fg-2 hover:bg-surface-3 hover:text-fg"
     >
-      <ArrowLeftIcon size={16} /> {label ?? t.common.back}
+      <ArrowLeftIcon size={16} className="rtl:-scale-x-100" /> {label ?? t.common.back}
     </button>
   );
 }
