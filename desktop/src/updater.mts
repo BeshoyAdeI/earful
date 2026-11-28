@@ -30,7 +30,7 @@ export type UpdateState =
   | { status: "downloaded"; current: string; version: string; notes: string }
   | { status: "error"; current: string; message: string; version?: string };
 
-const RELEASES = "https://github.com/BeshoyAdeI/earful/releases";
+const RELEASES = "https://github.com/beshoyadeln/earful/releases";
 const FIRST_CHECK_MS = 15_000;
 const CHECK_EVERY_MS = 6 * 3600_000;
 
@@ -145,7 +145,7 @@ function newer(a: string, b: string): boolean {
 async function checkRelease(): Promise<UpdateState> {
   set({ status: "checking", current });
   try {
-    const res = await fetch("https://api.github.com/repos/BeshoyAdeI/earful/releases/latest", {
+    const res = await fetch("https://api.github.com/repos/beshoyadeln/earful/releases/latest", {
       headers: { accept: "application/vnd.github+json" },
       signal: AbortSignal.timeout(15_000),
     });

@@ -58,7 +58,7 @@ function fromRecord(record: LrcRecord): Lyrics | null {
 
 const lrcFetch = (endpoint: string, params: URLSearchParams) =>
   (config.fetch ?? fetch)(`https://lrclib.net/api/${endpoint}?${params}`, {
-    headers: { "User-Agent": "Earful (https://github.com/BeshoyAdeI/earful)" },
+    headers: { "User-Agent": "Earful (https://github.com/beshoyadeln/earful)" },
     signal: AbortSignal.timeout(8_000),
   });
 

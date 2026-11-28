@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="desktop/build/icon.png" width="96" alt="Earful logo: rounded bars forming an E" />
+<img src="docs/media/icon.png" width="96" alt="Earful logo: a rounded lime E" />
 
 # Earful
 
@@ -16,14 +16,46 @@ Runs as a **Windows**, **macOS** and **Linux** app, as an **Android**, **Android
 ![Docker](https://img.shields.io/badge/docker-amd64%20%7C%20arm64-c3ec52?style=flat-square&labelColor=121318)
 ![TypeScript](https://img.shields.io/badge/TypeScript-100%25-c3ec52?style=flat-square&labelColor=121318)
 
-**[Download for Windows, macOS, Linux, Android and iPhone](https://github.com/BeshoyAdeI/earful/releases/latest)** · [Run with Docker](#option-6-docker) · [Run from source](#option-7-node-server--browser)
+**[Download for Windows, macOS, Linux, Android and iPhone](https://github.com/beshoyadeln/earful/releases/latest)** · [Website](https://beshoyadeln.github.io/earful/) · [Run with Docker](#option-6-docker) · [Run from source](#option-7-node-server--browser)
+
+<br />
+
+<img src="docs/media/demo.gif" width="900" alt="Earful in action: Home, a playlist, the queue, lyrics and listening stats" />
 
 </div>
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/media/playlist.webp" alt="A playlist playing, with the Now Playing panel" /></td>
+    <td width="50%"><img src="docs/media/lyrics.webp" alt="Home with lyrics that follow the song" /></td>
+  </tr>
+  <tr>
+    <td><b>Playlists</b> with a Now Playing panel, queue and radio</td>
+    <td><b>Lyrics</b> that follow the song, in any language</td>
+  </tr>
+  <tr>
+    <td><img src="docs/media/stats.webp" alt="Listening stats: minutes, streaks, listening clock and weekdays" /></td>
+    <td><img src="docs/media/arabic.webp" alt="Earful in Arabic, mirrored right to left" /></td>
+  </tr>
+  <tr>
+    <td><b>Your stats:</b> minutes, streaks, top songs and a shareable card</td>
+    <td><b>العربية:</b> the whole app in Egyptian Arabic, right to left</td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/media/phone-home.webp" width="260" alt="Earful on a phone: Home" />
+  &nbsp;&nbsp;
+  <img src="docs/media/phone-player.webp" width="260" alt="Earful on a phone: Now Playing" />
+</p>
 
 ---
 
 ## Contents
 
+- [Screenshots](#screenshots)
 - [What it is](#what-it-is)
 - [Features](#features)
 - [How it works](#how-it-works)
@@ -58,7 +90,8 @@ Earful started from the idea behind the old Discord music bots: a server that fe
 - **Albums:** open any album and play it in its original order, shuffle it, or save it as a playlist in one click
 - **Search a list:** type several songs separated by commas ("Bohemian Rhapsody, Hotel California, …"). Earful finds each one, picks the best match (you can swap it) and lets you play, favorite or send them all to a playlist
 - Queue with play next, shuffle and repeat (queue or track)
-- **Autoplay radio:** when the queue ends, it keeps going with similar songs
+- **Autoplay radio:** with 3 songs left, it adds similar songs so the music never stops
+- **Lyrics** that follow the song line by line (from LRCLIB and other sources), in a panel or full screen
 - Instant seeking (HTTP Range streaming) and the next track preloaded
 
 **Video**
@@ -71,15 +104,18 @@ Earful started from the idea behind the old Discord music bots: a server that fe
 - Playlists, Favorites and recently played history
 - Select many tracks at once to play, favorite or add to a playlist
 - **Backup to a file** to move everything to another Earful: merge or replace, with a preview before importing
+- **Listening stats:** minutes listened, plays, streaks, a listening clock and weekdays, your top songs, artists and albums for any period, and an image to share
+- **Sync between your phone and PC:** scan a QR code once and favorites, playlists and stats stay the same on both, over your Wi-Fi. Encrypted with the pairing code, with no cloud and no account
 - **Import from Spotify:** export your playlists with [Exportify](https://exportify.net) ("Export All"), pick the zip in **Settings > Import from Spotify**, and Earful finds every song on YouTube Music (title, artist and length must match). Each playlist comes over as a Earful playlist and "Liked Songs" become Favorites; songs it can't find are listed, and the import merges without deleting anything
 
 **Make it yours**
-- **English** and **Brazilian Portuguese**, switchable in Settings (per device). Server messages and the genre names and bios that come from YouTube Music follow the same language
+- **English**, **Brazilian Portuguese** and **Arabic (Egypt)**, switchable in Settings (per device). In Arabic the whole app mirrors right to left. Server messages and the genre names and bios that come from YouTube Music follow the same language
 - Dark and light themes, and **any accent color**: 8 presets or a custom one. Earful adjusts text shades so they stay readable in both themes
 - Show or hide panels: the Now Playing panel, playlists in the sidebar, a compact icons-only sidebar, the album column, the background texture, and each section of the Home page
 - Responsive from 320 px phones to ultrawide monitors; lock screen, headphone and media key controls (Media Session); picks up the queue where you left off
 
 **Desktop app (Windows, macOS and Linux)**
+- **Discord status:** shows the song, artist, cover and time left on your Discord profile ("Listening to Earful"); turn it on in Settings
 - Native window with its own title bar, no browser
 - Windows installer with desktop and Start menu shortcuts; macOS app for Apple Silicon and Intel; Linux `.deb` and AppImage for x64 and arm64
 - Updating keeps your library (it's backed up automatically before each update)
@@ -91,7 +127,7 @@ Earful started from the idea behind the old Discord music bots: a server that fe
 - Keeps playing with the screen off, with controls in the notification, on the lock screen and on headphones; pauses for calls and when headphones are unplugged
 - **iPhone:** the same app for iOS, installed with AltStore, SideStore or Sideloadly
 - **Android TV:** the same app appears in the TV launcher and switches to a bigger interface you navigate with the remote
-- Audio only for now (no video mode)
+- **Audio or video** on Android (SD music videos); the iPhone app plays audio
 
 **Self-hosting**
 - **Docker image** for amd64 and arm64 (Raspberry Pi), with everything inside
@@ -139,7 +175,7 @@ flowchart LR
 
 ### Option 1: Windows app
 
-Download `Earful-Setup-<version>-Windows.exe` from the [latest release](https://github.com/BeshoyAdeI/earful/releases/latest) and run it. The installer:
+Download `Earful-Setup-<version>-Windows.exe` from the [latest release](https://github.com/beshoyadeln/earful/releases/latest) and run it. The installer:
 
 - installs for the current user only (no administrator needed) and lets you pick the folder;
 - creates **Earful** shortcuts on the desktop and in the Start menu, and opens the app when it's done;
@@ -162,7 +198,7 @@ To build the installer yourself: `pnpm install && pnpm installer` (creates `rele
 
 ### Option 2: macOS app
 
-Download the `.dmg` for your Mac from the [latest release](https://github.com/BeshoyAdeI/earful/releases/latest): `Earful-Setup-<version>-macOS-arm64.dmg` for Apple Silicon (M1 and newer) or `Earful-Setup-<version>-macOS-x64.dmg` for Intel. Open it and drag **Earful** to **Applications**. Requires macOS 12 or newer.
+Download the `.dmg` for your Mac from the [latest release](https://github.com/beshoyadeln/earful/releases/latest): `Earful-Setup-<version>-macOS-arm64.dmg` for Apple Silicon (M1 and newer) or `Earful-Setup-<version>-macOS-x64.dmg` for Intel. Open it and drag **Earful** to **Applications**. Requires macOS 12 or newer.
 
 The app isn't notarized by Apple yet, so macOS blocks the first launch:
 
@@ -181,7 +217,7 @@ To build it yourself on a Mac: `pnpm install && pnpm --filter earful-desktop dis
 
 ### Option 3: Linux app
 
-From the [latest release](https://github.com/BeshoyAdeI/earful/releases/latest), pick the package for your system: `x64` for most PCs, `arm64` for ARM computers such as a Raspberry Pi 4 or 5 running a 64-bit desktop.
+From the [latest release](https://github.com/beshoyadeln/earful/releases/latest), pick the package for your system: `x64` for most PCs, `arm64` for ARM computers such as a Raspberry Pi 4 or 5 running a 64-bit desktop.
 
 - **Debian, Ubuntu, Linux Mint, Pop!_OS:** `Earful-Setup-<version>-Linux-x64.deb`. Open it with the software installer, or run `sudo apt install ./Earful-Setup-<version>-Linux-x64.deb`. Earful appears in the applications menu.
 - **Any other distribution:** `Earful-Setup-<version>-Linux-x64.AppImage`. Make it executable and run it: `chmod +x Earful-*.AppImage && ./Earful-*.AppImage`.
@@ -194,7 +230,7 @@ To build it yourself on Linux: `pnpm install && pnpm --filter earful-desktop dis
 
 ### Option 4: Android app
 
-On the phone, download `Earful-Setup-<version>-Android.apk` from the [latest release](https://github.com/BeshoyAdeI/earful/releases/latest) and open it. Android asks to allow installing apps from your browser (or Files): allow it, then tap **Install**. If Play Protect warns about an unknown app, tap **More details > Install anyway**. Requires Android 7.0 or newer.
+On the phone, download `Earful-Setup-<version>-Android.apk` from the [latest release](https://github.com/beshoyadeln/earful/releases/latest) and open it. Android asks to allow installing apps from your browser (or Files): allow it, then tap **Install**. If Play Protect warns about an unknown app, tap **More details > Install anyway**. Requires Android 7.0 or newer.
 
 - It works on its own: no computer and no Earful server needed, only an internet connection.
 - Your playlists and favorites live on the phone. To move them to or from a computer, use [backup to a file](#moving-your-library-backup) (on Android, Export opens the share sheet: save to Files or Drive, or send it to yourself).
@@ -206,7 +242,7 @@ To build the APK yourself you need JDK 21 and the Android SDK (Android Studio in
 
 ### Option 5: iPhone app
 
-Download `Earful-Setup-<version>-iOS.ipa` from the [latest release](https://github.com/BeshoyAdeI/earful/releases/latest). Apple only lets App Store apps install directly, so the file comes unsigned and is signed with your own Apple ID as you install it, using one of these free tools:
+Download `Earful-Setup-<version>-iOS.ipa` from the [latest release](https://github.com/beshoyadeln/earful/releases/latest). Apple only lets App Store apps install directly, so the file comes unsigned and is signed with your own Apple ID as you install it, using one of these free tools:
 
 - **AltStore** or **SideStore:** install the store on the iPhone, then open the `.ipa` with it.
 - **Sideloadly:** on a Windows or Mac computer, connect the iPhone and drag the `.ipa` into it. Then trust your Apple ID in **Settings > General > VPN & Device Management**.
@@ -279,7 +315,7 @@ pnpm typecheck  # checks every package
 
 ## Moving your library (backup)
 
-Until cloud sync exists, Earful exports everything to a file that **any instance** can read: web, desktop, Android, Docker, another computer.
+To keep your phone and PC in step automatically, use **Sync** in Settings. To move everything anywhere else, Earful exports it all to a file that **any instance** can read: web, desktop, Android, Docker, another computer. Backups include your listening stats.
 
 1. On the source, open **Settings > Your data > Export** (or the database icon in the Library). An `earful-backup-YYYY-MM-DD.earful.json` file is saved (on Android, the share sheet opens so you can save or send it).
 2. On the destination, **Settings > Your data > Import** and pick the file. Backups exported from Musike work too.
@@ -447,12 +483,15 @@ iOS limits background playback for PWAs; Audio mode works better than Video.
 - [x] Linux app
 - [x] Android app (audio)
 - [x] iPhone app (audio, sideloaded)
-- [ ] Cloud sync for the library (today: [backup to a file](#moving-your-library-backup))
+- [x] Video mode on Android
+- [x] Automatic updates for the desktop app
+- [x] Phone ↔ PC sync over Wi-Fi (favorites, playlists, stats)
+- [x] Listening stats and lyrics
+- [x] Arabic, right to left
 - [ ] Import YouTube playlists from a link
-- [ ] Video mode on Android
-- [ ] Automatic updates for the desktop app
+- [ ] Sync from anywhere, not only the same Wi-Fi
 
-Ideas and bug reports are welcome in [Issues](https://github.com/BeshoyAdeI/earful/issues).
+Ideas and bug reports are welcome in [Issues](https://github.com/beshoyadeln/earful/issues).
 
 ## Legal notice
 
@@ -464,4 +503,4 @@ Earful is built on **Musike** by Ernani Neto, released under the MIT license. Th
 
 ## License
 
-[MIT](LICENSE). © 2026 BeshoyAdeI (Earful) and © 2026 Ernani Neto (Musike, the code Earful is built on).
+[MIT](LICENSE). © 2026 Beshoy Adel (Earful) and © 2026 Ernani Neto (Musike, the code Earful is built on).

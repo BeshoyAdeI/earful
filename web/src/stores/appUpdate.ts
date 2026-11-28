@@ -12,8 +12,8 @@ import { toast } from "./ui";
  * can't replace itself, so it offers the release's download. The web app updates through its service worker.
  */
 
-const RELEASES = "https://github.com/BeshoyAdeI/earful/releases";
-const LATEST = "https://api.github.com/repos/BeshoyAdeI/earful/releases/latest";
+const RELEASES = "https://github.com/beshoyadeln/earful/releases";
+const LATEST = "https://api.github.com/repos/beshoyadeln/earful/releases/latest";
 const PHONE_CHECK_EVERY_MS = 12 * 3600_000;
 
 /** mobile/android/.../EarfulUpdaterPlugin.java */

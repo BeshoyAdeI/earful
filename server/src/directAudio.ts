@@ -15,7 +15,7 @@ import { freshSession, text, withClient } from "./search.js";
 export const DEFAULT_CLIENTS = ["VISIONOS"];
 /** For video (directVideo): VISIONOS can return separate audio and video only; ANDROID also offers a single MP4. */
 export const VIDEO_CLIENTS = [...DEFAULT_CLIENTS, "ANDROID"];
-const REMOTE_CONFIG = "https://raw.githubusercontent.com/BeshoyAdeI/earful/main/mobile/streaming.json";
+const REMOTE_CONFIG = "https://raw.githubusercontent.com/beshoyadeln/earful/main/mobile/streaming.json";
 
 export interface DirectAudio {
   url: string;

@@ -4,7 +4,7 @@
   "version": "1.7.1",
   "description": "Your music, uninterrupted.",
   "author": "Earful",
-  "homepage": "https://github.com/BeshoyAdeI/earful",
+  "homepage": "https://github.com/beshoyadeln/earful",
   "desktopName": "earful.desktop",
   "private": true,
   "main": "dist/main.mjs",
@@ -99,7 +99,7 @@
       "category": "AudioVideo",
       "synopsis": "Your music, uninterrupted.",
       "description": "A personal music player for YouTube's catalog: songs and music videos, with no ads and no account.",
-      "maintainer": "Earful <https://github.com/BeshoyAdeI/earful>"
+      "maintainer": "Earful <https://github.com/beshoyadeln/earful>"
     },
     "deb": {
       "packageName": "earful"
@@ -128,7 +128,7 @@
     "publish": [
       {
         "provider": "github",
-        "owner": "BeshoyAdeI",
+        "owner": "beshoyadeln",
         "repo": "earful",
         "releaseType": "release"
       }
